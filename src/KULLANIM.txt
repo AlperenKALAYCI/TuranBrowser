@@ -1,5 +1,5 @@
 TURAN COIN  |  WEB TARAYICISI
-Sürüm 1.1.1  •  Türkçe  •  Windows x64
+Sürüm 1.1.2  •  Türkçe  •  Windows x64
 
 01  İlk açılış
 
@@ -17,7 +17,11 @@ https://dotnet.microsoft.com/download/dotnet-framework/net48
 
 Bu sürüm kod imzası taşımıyor. Windows güvenlik uyarısı gösterebilir.
 Windows korumalarını kapatma. Paketi yalnızca güvendiğin kaynaktan kullan.
-Uygulama otomatik güncellenmez. Microsoft WebView2 güncellemelerini açık tut.
+Uygulama açılıştan kısa süre sonra ve açıkken düzenli olarak GitHub'daki kararlı
+sürümü kontrol eder. Üç nokta > Güncellemeleri kontrol et ile elle de bakabilirsin.
+Kurulu sürümde indirme ve normal kurulum ayrı onay ister. Dosyanın SHA-256
+özeti eşleşmezse kurulum açılmaz. Taşınabilir kopyada GitHub sürüm sayfası açılır.
+Microsoft WebView2 güncellemelerini ayrıca açık tut.
 
 02  Günlük kullanım
 

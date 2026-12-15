@@ -1,5 +1,11 @@
 # Sürüm geçmişi
 
+## 1.1.2 · 15 Aralık 2026
+
+- Açılışta ve tarayıcı açıkken düzenli GitHub sürüm kontrolü; menüden elle kontrol.
+- Kurulu sürümde onaylı indirme, SHA-256 denetimi ve normal kurulum sihirbazına geçiş.
+- Taşınabilir sürüm için resmi sürüm sayfasına yönlendirme.
+
 ## 1.1.1 · 15 Aralık 2026
 
 - Windows kurulum testinde, kaldırma sonrasında uygulama dosyaları ve kayıt girdileri ayrı ayrı doğrulanır.

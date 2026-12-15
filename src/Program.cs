@@ -19,8 +19,8 @@ using System.Threading.Tasks;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 [assembly:AssemblyTitle("TURAN Coin Tarayıcı")]
-[assembly:AssemblyVersion("1.1.1.0")]
-[assembly:AssemblyInformationalVersion("1.1.1")]
+[assembly:AssemblyVersion("1.1.2.0")]
+[assembly:AssemblyInformationalVersion("1.1.2")]
 [assembly:AssemblyProduct("TURAN Coin")]
 namespace Turan {
  partial class Browser {
@@ -32,7 +32,12 @@ namespace Turan {
      var app=new Application();var b=new Browser(test);
      app.DispatcherUnhandledException+=(s,e)=>{if(test){b.Log(e.Exception.ToString());app.Shutdown(1);}else MessageBox.Show("İşlem tamamlanamadı.\n"+e.Exception.Message,"TURAN Coin");e.Handled=true;};
      if(test)b.w.Loaded+=async(s,e)=>await b.Tests();
-     return app.Run(b.w);
+     int exitCode=app.Run(b.w);
+     if(b.pendingUpdatePath!=null){
+      guard.ReleaseMutex();guard.Dispose();
+      LaunchApprovedUpdate(b.pendingUpdatePath,b.pendingUpdateMode);
+     }
+     return exitCode;
     }catch(Exception ex){if(test)File.AppendAllText("test.log",ex.ToString());else MessageBox.Show("TURAN Coin açılamadı.\n"+ex.Message,"Başlatma hatası");return 1;}
    }
   }
@@ -71,7 +76,7 @@ namespace Turan {
    var a=Assembly.GetExecutingAssembly();
    using(var f=a.GetManifestResourceStream("shell"))w=(Window)XamlReader.Load(f);
    Application.Current.Resources=w.Resources;
-   InstallFrame();
+   InstallFrame();StartUpdateChecks();
    BitmapImage icon=new BitmapImage();icon.BeginInit();icon.CacheOption=BitmapCacheOption.OnLoad;icon.StreamSource=a.GetManifestResourceStream("coin");icon.EndInit();icon.Freeze();
    w.Icon=icon;Get<Image>("Brand").Source=Get<Image>("Logo").Source=icon;
    address=Get<TextBox>("Address");query=Get<TextBox>("Query");pages=Get<Grid>("Pages");start=Get<Grid>("Start");

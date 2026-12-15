@@ -12,7 +12,7 @@ Windows x64 için Türkçe, sekmeli bir masaüstü tarayıcısı. C# ve WPF aray
 2. Çalıştır. Varsayılan olarak yönetici yetkisi gerekmeden kullanıcı bazlı kurulur. Başlat menüsü kısayolu eklenir, masaüstü kısayolu isteğe bağlıdır.
 3. Yeni sürümün kurulumunu eskisinin üstüne çalıştırman yeterli. Açık uygulama otomatik kapatılır. Kaldırırken profil verileri (yer imleri, geçmiş, parola kasası) varsayılan olarak korunur, silme sorulur.
 
-Sessiz kurulum için: `TURAN_Coin_1.1.1_Setup_x64.exe /VERYSILENT /NORESTART` (tüm kullanıcılar için `/ALLUSERS`, yönetici gerekir).
+Sessiz kurulum için: `TURAN_Coin_1.1.2_Setup_x64.exe /VERYSILENT /NORESTART` (tüm kullanıcılar için `/ALLUSERS`, yönetici gerekir).
 
 **Taşınabilir (ZIP)**
 
@@ -24,7 +24,16 @@ Kurulum sihirbazı .NET Framework 4.8 yoksa durur, WebView2 Runtime yoksa indirm
 
 Windows 10 veya 11 x64, [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48) ve güncel [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) gerekir. TURAN uygulaması kod imzası taşımıyor.
 
-## 1.1.0 sürümü
+## Güncellemeler
+
+1.1.1 ve daha eski sürümlerden geçiş için 1.1.2 kurulumunu bir kez elle çalıştır.
+1.1.2 ve sonrası, açılıştan kısa süre sonra ve uygulama açıkken düzenli olarak
+GitHub'daki kararlı sürümleri kontrol eder. Elle kontrol: **Üç nokta → Güncellemeleri kontrol et**.
+Kurulu sürüm güncellemeyi onayla indirir, SHA-256 bütünlük kontrolü yapar ve ikinci
+onayla normal Windows kurulumunu açar. Taşınabilir sürümde resmi GitHub sürüm
+sayfası açılır; ZIP'i kullanıcı yeniler. Taslaklar ve ön sürümler alınmaz.
+
+## Temel özellikler
 
 - Sekmelerle bütünleşik küçültme, büyütme, geri yükleme ve kapatma düğmeleri. Boş üst şeritten pencereyi taşıyabilirsin.
 - Koyu üç nokta menüsü, yer imleri, geçmiş, indirmeler ve parola kasası.

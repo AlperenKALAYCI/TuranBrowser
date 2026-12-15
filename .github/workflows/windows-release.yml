@@ -52,6 +52,34 @@ jobs:
           } else {
             .\build.ps1
           }
+      - name: Verify upgrade from v1.1.1 preserves local data
+        if: github.ref == 'refs/tags/v1.1.2'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP ('turan-upgrade-' + [guid]::NewGuid().ToString('N'))
+          $install = Join-Path $root 'installed'
+          $profileDir = Join-Path $env:LOCALAPPDATA 'TuranCoin\Browser'
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F2B8C14-3A7D-4E59-9B61-5D0C7A21E8F3}_is1'
+          if ((Test-Path -LiteralPath $profileDir) -or (Test-Path -LiteralPath $key)) { throw 'Expected a clean hosted runner' }
+          [void][IO.Directory]::CreateDirectory($root)
+          $old = Join-Path $root 'previous.exe'
+          Invoke-WebRequest -Uri 'https://github.com/AlperenKALAYCI/TuranBrowser/releases/download/v1.1.1/TURAN_Coin_1.1.1_Setup_x64.exe' -OutFile $old
+          if ((Get-FileHash -LiteralPath $old).Hash -ne '84573b03b8ec00dbd29db8bf3e7e1804a083d4828d477cbe47a6353dd271bcd1') { throw 'Unexpected v1.1.1 installer digest' }
+          $new = (Resolve-Path -LiteralPath 'artifacts\TURAN_Coin_1.1.2_Setup_x64.exe').Path
+          $turan = Join-Path $install 'Turan.exe'
+          $p = Start-Process -FilePath $old -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /NOICONS /DIR=""$install""" -WindowStyle Hidden -PassThru -Wait
+          if ($p.ExitCode -ne 0 -or [Reflection.AssemblyName]::GetAssemblyName($turan).Version.ToString(3) -ne '1.1.1') { throw 'Previous setup failed' }
+          [void][IO.Directory]::CreateDirectory($profileDir)
+          $fixtures = @{ 'profil.json' = '{"Provider":2,"Stars":[{"Name":"Test","Url":"https://example.org/"}]}'; 'kasa.tcv' = 'opaque-test-marker' }
+          foreach ($fixture in $fixtures.GetEnumerator()) { [IO.File]::WriteAllText((Join-Path $profileDir $fixture.Key),$fixture.Value) }
+          $p = Start-Process -FilePath $new -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /NOICONS' -WindowStyle Hidden -PassThru -Wait
+          if ($p.ExitCode -ne 0 -or [Reflection.AssemblyName]::GetAssemblyName($turan).Version.ToString(3) -ne '1.1.2') { throw 'In-place update failed' }
+          foreach ($fixture in $fixtures.GetEnumerator()) {
+            if ([IO.File]::ReadAllText((Join-Path $profileDir $fixture.Key)) -cne $fixture.Value) { throw 'Upgrade modified user data' }
+          }
+          Write-Host 'Upgrade v1.1.1 to v1.1.2 in-place, profile and vault fixture unchanged: PASS'
+
       - name: Save verified Windows packages
         uses: actions/upload-artifact@v7
         with:

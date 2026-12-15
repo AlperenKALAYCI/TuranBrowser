@@ -51,6 +51,7 @@ namespace Turan {
    Rule(m);
    Command(m,"\uE708","Arka plan sekmelerini uyut","",SleepOthers,tabs.Count>1);
    Command(m,"\uE713","Ayarlar ve gizlilik","",Settings);
+   Command(m,"\uE72C","Güncellemeleri kontrol et","",()=>{_ = CheckUpdates(true);});
    Command(m,"\uE7E8","Çıkış","Alt+F4",w.Close);
    return m;
   }

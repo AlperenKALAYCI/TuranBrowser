@@ -98,17 +98,46 @@ namespace Turan {
    Check(Hit(active.Frame.TranslatePoint(new Point(15,15),w))==1,"clickable tab");
    Check(measuredProcesses==1&&measuredBytes>0&&Get<Border>("RamFill").Width>0&&Get<Border>("RamFill").Width<=98,"system RAM and native app sampling");
    var menu=MainMenu();menu.Measure(new Size(340,680));menu.Arrange(new Rect(menu.DesiredSize));menu.UpdateLayout();
-   Check(menu.Items.OfType<MenuItem>().Count()==13&&menu.ActualHeight>200,"themed menu layout");
-   Snapshot(menu,"menu.png");
+   Check(menu.Items.OfType<MenuItem>().Count()==14&&menu.ActualHeight>200,"themed menu layout");
+   Check(menu.Items.OfType<MenuItem>().Any(m=>Convert.ToString(m.Header)=="Güncellemeleri kontrol et"),"update menu entry"); Snapshot(menu,"menu.png");
    menu.Items.OfType<MenuItem>().First().RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
    await Task.Delay(100);Check(tabs.Count==2,"new tab from main menu");Close(active);
+  }
+  void TestUpdatePolicy(){
+   const string tag="v1.2.3",name="TURAN_Coin_1.2.3_Setup_x64.exe";
+   string url=BrowserUpdate.ReleaseRoot+"download/"+tag+"/"+name;
+   var bytes=new byte[]{20,30,40};
+   string sha;
+   using(var hash=SHA256.Create())sha=BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
+   string fixture(string dest,string digest,bool pre=false,bool draft=false)=>new System.Web.Script.Serialization.JavaScriptSerializer()
+    .Serialize(new{tag_name=tag,prerelease=pre,draft,assets=new[]{new{name,state="uploaded",size=3,browser_download_url=dest,digest}}});
+   var cur=new Version(1,1,2);
+   var plan=BrowserUpdate.Parse(fixture(url,"sha256:"+sha),cur);
+   Check(plan!=null&&plan.Tag==tag&&plan.Size==3,"stable newer release selected");
+   Check(BrowserUpdate.Parse(fixture(url,"sha256:"+sha,true),cur)==null
+      &&BrowserUpdate.Parse(fixture(url,"sha256:"+sha,false,true),cur)==null
+      &&BrowserUpdate.Parse(fixture(url,"sha256:"+sha),new Version(1,2,3))==null
+      &&BrowserUpdate.Parse(fixture(url,"sha256:"+sha),new Version(1,2,4))==null,"no beta, draft, reinstall or downgrade");
+   bool rejected(string payload){try{BrowserUpdate.Parse(payload,cur);}catch(InvalidDataException){return true;}return false;}
+   Check(rejected(fixture(url,""))&&rejected(fixture("https://example.invalid/"+name,"sha256:"+sha))
+      &&rejected(fixture(url+"?extra=1","sha256:"+sha)),"unexpected installer or missing digest rejected");
+   Check(BrowserUpdate.Cdn(new Uri("https://release-assets.githubusercontent.com/a?token=1"))
+      &&!BrowserUpdate.Cdn(new Uri("http://release-assets.githubusercontent.com/a"))
+      &&!BrowserUpdate.Cdn(new Uri("https://release-assets.githubusercontent.com.example.invalid/a")),"restricted asset redirects");
+   string file=Path.Combine(root,"updater-check.bin");
+   File.WriteAllBytes(file,bytes);
+   Check(plan.ValidFile(file),"correct file digest");
+   BrowserUpdate.MarkInternet(file);
+   Check(plan.ValidFile(file),"internet marking preserves verified bytes");
+   bytes[1]=99; File.WriteAllBytes(file,bytes);
+   Check(!plan.ValidFile(file),"modified installer rejected");
   }
   async Task Tests(){
    int code=1;
    try{
     await Task.Delay(350);Log("Home working set MiB: "+System.Diagnostics.Process.GetCurrentProcess().WorkingSet64/1048576);
     Check(environment==null&&active.View==null&&tabs.Count==1,"native start");
-    Snapshot(w,"home.png");await TestShell();
+    Snapshot(w,"home.png");await TestShell();TestUpdatePolicy();
     Check(p.Parse("example.org")=="https://example.org/"&&p.Parse("Turan Coin").Contains("Turan%20Coin")&&p.Parse("javascript:alert(1)")==null&&p.Parse("file:///C:/example.txt")==null&&!Profile.Valid("https://a@b.test/"),"URL and search rules");
     New();Close(active);Check(tabs.Count==1,"native tabs");
     var vector=Store.Derive("PA55word",Encoding.ASCII.GetBytes("1234567890123456"));

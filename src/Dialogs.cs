@@ -114,7 +114,7 @@ namespace Turan {
     if(!p.Remember)p.History.Clear();if(p.Idle==0)foreach(var t in tabs.Where(x=>x.Sleeping)){t.Core?.Resume();t.Sleeping=false;}
     Save();UpdateHome();Refresh();d.Close();},true);
    ActionBtn(actions,"Vazgeç",d.Close);
-   body.Children.Add(Note("TURAN Coin 1.1.0   •   Windows x64   •   WebView2\n"+root));d.ShowDialog();
+   body.Children.Add(Note("TURAN Coin "+BrowserUpdate.Current+"   •   Windows x64   •   WebView2\n"+root));d.ShowDialog();
   }
  }
 }
