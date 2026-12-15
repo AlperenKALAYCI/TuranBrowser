@@ -1,0 +1,148 @@
+﻿TURAN COIN  |  WEB TARAYICISI
+Sürüm 1.1.0  •  Türkçe  •  Windows x64
+
+01  İlk açılış
+
+ZIP arşivinin tamamını kendi klasörüne çıkar. Turan.exe dosyasını çift tıkla.
+Üç DLL dosyasını aynı klasörde tut. Yönetici yetkisi veya kurulum gerekmez.
+Kısayol oluşturmak istersen Turan.exe dosyasına sağ tıklayıp Gönder >
+Masaüstü (kısayol oluştur) seçeneğini kullan.
+
+Uygulama .NET Framework 4.8 ve güncel Microsoft Edge WebView2 Evergreen
+Runtime (x64) ister. Hedef sistemler Windows 10 ve 11 x64'tür. Motor açılmazsa
+önce DLL dosyalarını, ardından aşağıdaki Microsoft bileşenlerini kontrol et.
+
+https://developer.microsoft.com/microsoft-edge/webview2/#download
+https://dotnet.microsoft.com/download/dotnet-framework/net48
+
+Bu sürüm kod imzası taşımıyor. Windows güvenlik uyarısı gösterebilir.
+Windows korumalarını kapatma. Paketi yalnızca güvendiğin kaynaktan kullan.
+Uygulama otomatik güncellenmez. Microsoft WebView2 güncellemelerini açık tut.
+
+02  Günlük kullanım
+
+Adresi ya da arama metnini yazıp Enter'a bas. Alan adına otomatik olarak
+https:// eklenir. HTTP gerekiyorsa tam adres gir. HTTP sayfalarına parola girme.
+Ana ekran düğmesi açık sayfayı koruyup yeni bir başlangıç sekmesi açar.
+Varsayılan arama motoru Google. Ayarlar bölümünden DuckDuckGo veya Bing seçilebilir.
+1.0 profilindeki eski DuckDuckGo varsayılanı bu güncellemede bir kez Google olur.
+Bing tercihi korunur. Bu sürümde seçtiğin arama motoru kaydedilir.
+
+Üst şerit ve bellek göstergesi
+• Boş sekme şeridini sürükleyerek pencereyi taşı, çift tıklayarak büyüt veya
+  önceki boyutuna döndür. Sağ üst düğmeler küçültür, büyütür veya kapatır.
+• Üç noktadan koyu menü açılır. İlk açılışta yalnızca site açıkken kullanılan
+  yazdırma ve yakınlaştırma gibi komutlar soluk görünür.
+• Alt çubuktaki TURAN değeri ana uygulama ile ölçülebilen WebView2 işlemlerinin
+  çalışma kümeleri toplamıdır. Paylaşılan bellek birden fazla sayılabilir.
+  Sistem RAM çubuğu bilgisayarın dolu fiziksel bellek yüzdesini gösterir.
+  Ayrıntı için imleci üstünde beklet. Değerler üç saniyede bir güncellenir.
+  Pencere simge durumuna küçültüldüğünde ölçüm durur.
+Adresin sağındaki yıldız siteyi ekler veya kaldırır. İlk dört favori başlangıçta
+görünür. Sağ üstteki ok tüm sekmeleri listeler. Sekme başlığına sağ tıklayınca
+çoğaltma ve ses seçenekleri açılır. Orta tuşla sekmeyi kapatabilirsin.
+
+Kaynak kullanımı
+• İlk adres açılana kadar web motoru başlatılmaz.
+• Yeni sekmeler aynı motor ortamını paylaşır. Her site ek bellek kullanabilir.
+• Arka plandaki sekmeler varsayılan olarak iki dakika sonra uykuya alınmaya
+  çalışılır. Kontrol yaklaşık 15 saniyede bir yapılır. Süreyi Ayarlar'da değiştir.
+• Üç nokta menüsünden arka plan sekmelerini hemen uyutmayı deneyebilirsin.
+  Ses çalan ve yüklenen sayfalar atlanır. İndirme sürerken uyutma ertelenir.
+• Uyku sekmeyi kapatmaz. Sayfadaki sayaç ve bildirimler gecikebilir.
+  Canlı takip gereken durumlarda uyutmayı kapat. Bellek kazanımı siteye bağlıdır.
+• Oturum geri yükleme açıksa yalnızca ilk web sekmesi başlangıçta yüklenir.
+  Sonraki adresler seçildiğinde açılır. Form içerikleri geri yüklenmez.
+
+03  Parola kaydetme
+
+1. Siteye git. Adresi kontrol et. Sağ üstteki altın anahtarı seç.
+2. İlk kullanımda benzersiz bir ana parola oluştur. En az 12 karakter gerekir.
+   Birkaç rastgele sözcükten oluşan uzun bir parola seç. Ana parola kurtarılamaz.
+3. + Yeni kayıt ile siteyi, kullanıcı adını ve site şifresini gir. Kaydet'e bas.
+   Adresin yalnızca protokol, alan adı ve varsa port kısmı kaydedilir.
+4. Şifre üret düğmesi 24 karakterli yeni bir değer oluşturur. Bu düğme web
+   sitesindeki şifreni değiştirmez. Yeni şifreyi sitenin kendi parola değiştirme
+   formunda da kullan. Eski şifreyi güncellemeden önce yedek al.
+5. Kayıt için Düzenle veya Sil düğmelerini kullan. Aynı site ve aynı kullanıcı
+   adı birlikte bir kaydı tanımlar. Site başına birden fazla hesap eklenebilir.
+6. Giriş için kasayı aç, doğru hesabı seç ve Şifreyi kopyala düğmesine bas.
+   Adresi tekrar kontrol edip doğru alana Ctrl+V ile yapıştır. Kopyalamadan
+   sonra kasa kapanır. Kullanıcı adı ayrıca kopyalanabilir.
+7. Başka uygulamalar panoyu okuyabilir. Uygulama pano geçmişi ve bulut
+   eşitlemesinden hariç tutma talep eder. Pano içeriği değişmezse 20 saniye
+   sonra silmeyi dener. Üçüncü taraf pano yöneticileri kopyayı saklayabilir.
+
+Şifreler elle kaydedilir. Otomatik form okuma ve doldurma kapalıdır. Kasa
+penceresi kapanınca veya yaklaşık üç dakika işlem yapılmadığında kilitlenir.
+Bilgisayardan ayrılmadan önce Kilitle düğmesini kullan. Ana parola değişikliği
+mevcut yerel kasaya uygulanır. Önceki yedekler kendi parolalarıyla açılır.
+
+04  Yedek ve geri yükleme
+
+• Anahtar > Şifreli yedek al ile .turan dosyasını seç. Yedek için ayrı bir
+  parola oluştur ve doğrula. Bu dosyaya yalnızca kasa kayıtları dahil edilir.
+• Yedeği güvenli ikinci bir ortamda, parolasını ayrı bir yerde sakla. Eski
+  yedeği silmeden önce yeni kopyayı sınaman önerilir. Bulut eşitlemesi yoktur.
+• Başka bilgisayarda boş bir kasa oluştur. Geri yükle ile .turan dosyasını
+  seçip yedek parolasını gir. Eklenecek kayıt sayısını kontrol et ve onayla.
+• Aynı site ve kullanıcı adına ait yerel kayıt korunur. Eski yedekteki farklı
+  şifre bunun üzerine yazılmaz. Yanlış parola veya dosya bütünlüğü hatası
+  durumunda dosya içe aktarılmaz.
+• Yerel ana parolayı unuttuysan ve ayrı bir yedeğin varsa uygulamayı tamamen
+  kapat. Profil klasörünün kopyasını al. kasa.tcv dosyasını silmeden farklı bir
+  adla sakla. Uygulamayı aç, yeni kasa oluştur ve yedeği geri yükle.
+• Şifreleme biçimi TCV1. PBKDF2-HMAC-SHA256, 600.000 yineleme, 16 bayt
+  rastgele tuz. Ayrı 256 bit anahtarlarla AES-256-CBC ve HMAC-SHA256
+  kullanılır. Her yazmada yeni IV üretilir. Dosya doğrulanmadan şifresi açılmaz.
+
+05  Gizlilik ve kapsam
+
+Profil dizinini açmak için Win+R ile aşağıdaki yolu gir.
+%LOCALAPPDATA%\TuranCoin\Browser
+
+kasa.tcv              Şifrelenmiş parola kayıtları
+profil.json           Ayarlar, favoriler, geçmiş ve isteğe bağlı oturum adresleri
+WebView2              Web motorunun çerez, önbellek ve site verileri
+
+Profil verileri uygulama klasöründen ayrı kalır. Uygulamayı silmek bu verileri
+silmez. profil.json şifresizdir. URL'ler arama metinleri ve kişisel bilgiler
+içerebilir. Geçmişi kapatmak TURAN listesini temizler. Tüm site oturumlarını
+kapatmak için Ayarlar ve gizlilik > Geçmişi, çerezleri ve önbelleği temizle
+seçeneğini kullan. Bu işlem açık web sekmelerini kapatır. Formları önce kaydet.
+İndirilen dosyalar, favoriler ve kasa korunur.
+
+Bu uygulama bir web tarayıcısıdır. Kripto cüzdanı, madencilik, alım satım,
+eklenti mağazası ve bulut hesabı içermez. Cüzdan kurtarma sözcüklerini, özel
+anahtarları veya banka bilgilerini bu kasada tutma. Bu sürüm bağımsız bir
+güvenlik denetiminden geçmedi. İlk denemeyi örnek bir hesapla yap.
+Bazı sitelerin açılır pencere, harici uygulama, izin, DRM veya kimlik doğrulama
+akışları WebView2 içinde farklı davranabilir. Kamera, mikrofon ve konum
+istekleri uygun HTTPS sayfalarında onay gerektirir. Diğer özel izinler kısıtlıdır.
+
+06  Kısayollar
+
+Ctrl+L                 Adres çubuğuna git
+Ctrl+T / Ctrl+W        Sekme aç / kapat
+Ctrl+Shift+T           Son kapatılan adresi yeniden aç
+Ctrl+Tab               Sonraki sekme
+Ctrl+Shift+Tab         Önceki sekme
+Alt+Sol / Alt+Sağ      Geri / ileri
+Ctrl+R veya F5         Yenile
+Ctrl+D                 Favoriye ekle / çıkar
+Ctrl+Shift+O           Favorileri aç
+Ctrl+H / Ctrl+J        Geçmiş / indirmeler
+Ctrl+Shift+K           Parola kasası
+Ctrl++ / Ctrl+-        Yakınlaştır / uzaklaştır
+Ctrl+0                 Normal boyut
+Ctrl+P                 Yazdır
+Esc                    Açık uygulama iletişim kutusunu kapat
+
+07  Teknik bilgiler
+
+Uygulama C# ve WPF ile derlendi. Microsoft.Web.WebView2.Core.dll,
+Microsoft.Web.WebView2.Wpf.dll ve WebView2Loader.dll Microsoft'a aittir.
+SDK bileşen sürümü 1.0.3967.48. Web motoru pakete dahil edilmez.
+Microsoft WebView2 SDK lisans bilgisi
+https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3967.48/License
+TURAN Coin simgesi sağlanan amblem referans alınarak yeniden oluşturuldu.

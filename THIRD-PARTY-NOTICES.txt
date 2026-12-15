@@ -1,0 +1,17 @@
+TURAN Coin Browser | Windows x64
+
+Microsoft Edge WebView2 SDK 1.0.3967.48
+Copyright Microsoft Corporation. All rights reserved.
+Microsoft.Web.WebView2.Core.dll
+Microsoft.Web.WebView2.Wpf.dll
+WebView2Loader.dll
+
+The components listed above are subject to Microsoft's license terms.
+https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3967.48/License
+https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3967.48
+
+Microsoft Edge WebView2 Evergreen Runtime is installed separately.
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+The TURAN Coin application icon was adapted from the project owner's reference artwork.
+No third-party branding rights are granted by this package.

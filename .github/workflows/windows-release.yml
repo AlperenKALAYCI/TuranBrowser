@@ -1,0 +1,94 @@
+name: Windows build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Ensure WebView2 Runtime is available on the hosted runner
+        shell: pwsh
+        run: |
+          $runtime = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft\EdgeWebView\Application'
+          if (-not (Test-Path "$runtime\*\msedgewebview2.exe")) {
+            $exe = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebView2Setup.exe'
+            Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $exe
+            $signature = Get-AuthenticodeSignature -LiteralPath $exe
+            if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation(,|$)') {
+              throw 'Unexpected WebView2 installer signature'
+            }
+            $p = Start-Process -FilePath $exe -ArgumentList '/silent','/install' -PassThru -Wait -WindowStyle Hidden
+            if ($p.ExitCode -ne 0) { throw "Runtime setup failed: $($p.ExitCode)" }
+          }
+      - name: Ensure Inno Setup 6 is available on the hosted runner
+        shell: pwsh
+        run: |
+          $paths = @(
+            (Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Inno Setup 6\ISCC.exe'),
+            (Join-Path ([Environment]::GetFolderPath('ProgramFiles')) 'Inno Setup 6\ISCC.exe')
+          )
+          if (-not ($paths | Where-Object { Test-Path -LiteralPath $_ })) {
+            choco install innosetup --version=6.4.3 --no-progress -y
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup install failed' }
+          }
+      - name: Build, test the ZIP and installer, calculate SHA-256
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            .\build.ps1 -Tag $env:GITHUB_REF_NAME
+          } else {
+            .\build.ps1
+          }
+      - name: Save verified Windows packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: turan-windows-x64
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            artifacts/TURAN_Coin_*_Windows_x64.zip
+            artifacts/TURAN_Coin_*_Windows_x64.zip.sha256
+            artifacts/TURAN_Coin_*_Setup_x64.exe
+            artifacts/TURAN_Coin_*_Setup_x64.exe.sha256
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: turan-windows-x64
+          path: package
+      - name: Verify and publish the tagged release
+        shell: bash
+        working-directory: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          zip="TURAN_Coin_${GITHUB_REF_NAME#v}_Windows_x64.zip"
+          setup="TURAN_Coin_${GITHUB_REF_NAME#v}_Setup_x64.exe"
+          sha256sum --check "$zip.sha256" "$setup.sha256"
+          notes=$'**Kurulum:** `'"$setup"$'` dosyasını indirip çalıştırın (yönetici yetkisi gerekmez).\nTaşınabilir kullanım için ZIP paketini kullanın. Bu sürüm kod imzası taşımıyor; Windows SmartScreen uyarı gösterebilir. İndirdiğiniz dosyayı `.sha256` ile doğrulayabilirsiniz.\n'
+          gh release create "$GITHUB_REF_NAME" "$setup" "$setup.sha256" "$zip" "$zip.sha256" \
+            --repo "$GH_REPO" --verify-tag --generate-notes --notes "$notes" \
+            --title "TuranBrowser $GITHUB_REF_NAME"
