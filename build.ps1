@@ -136,6 +136,8 @@ if (-not $SkipInstaller) {
             $setupArgs = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /NOICONS /DIR=`"$installDir`" /LOG=`"$setupLog`""
             $sp = Start-Process -FilePath $setup -ArgumentList $setupArgs -PassThru -Wait
             if ($sp.ExitCode -ne 0) { throw "Installer exited with $($sp.ExitCode). See $setupLog" }
+            $marker = Join-Path $installDir "unmanaged-ci-file.txt"
+            [IO.File]::WriteAllText($marker, "must survive uninstall")
             try {
                 foreach ($file in @('Turan.exe','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.Wpf.dll','WebView2Loader.dll','KULLANIM.txt','THIRD-PARTY-NOTICES.txt','unins000.exe')) {
                     if (-not (Test-Path -LiteralPath "$installDir\$file" -PathType Leaf)) { throw "Installed file missing: $file" }
@@ -151,10 +153,17 @@ if (-not $SkipInstaller) {
                 if (Test-Path -LiteralPath $testLog -PathType Leaf) { Remove-Item -LiteralPath $testLog }
                 if (Test-Path -LiteralPath "$installDir\unins000.exe") {
                     $up = Start-Process -FilePath "$installDir\unins000.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -PassThru -Wait
-                    for ($i = 0; $i -lt 60 -and (Test-Path -LiteralPath $installDir); $i++) { Start-Sleep -Milliseconds 500 }
+                    if ($up.ExitCode -ne 0) { throw "Uninstaller exited with $($up.ExitCode)." }
+                    for ($i = 0; $i -lt 60 -and ((Test-Path -LiteralPath "$installDir\unins000.exe") -or (Test-Path -LiteralPath "$installDir\Turan.exe")); $i++) { Start-Sleep -Milliseconds 500 }
                 }
             }
-            if (Test-Path -LiteralPath $installDir) { throw 'Uninstall left files behind.' }
+            $managed = @('Turan.exe','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.Wpf.dll','WebView2Loader.dll','KULLANIM.txt','THIRD-PARTY-NOTICES.txt','unins000.exe','unins000.dat')
+            $left = @($managed | Where-Object { Test-Path -LiteralPath (Join-Path $installDir $_) })
+            if ($left.Count -gt 0) { throw ("Uninstall left installed files: " + ($left -join ', ')) }
+            if (@($unKeys | Where-Object { Test-Path -LiteralPath $_ }).Count -gt 0) { throw 'Uninstall registration still exists.' }
+            if (-not (Test-Path -LiteralPath $marker -PathType Leaf) -or [IO.File]::ReadAllText($marker) -ne 'must survive uninstall') {
+                throw 'Uninstall modified an unrelated file.'
+            }
             Write-Host 'Install / uninstall smoke test: PASS'
         }
     }

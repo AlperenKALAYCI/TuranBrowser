@@ -12,7 +12,7 @@ Windows x64 için Türkçe, sekmeli bir masaüstü tarayıcısı. C# ve WPF aray
 2. Çalıştır. Varsayılan olarak yönetici yetkisi gerekmeden kullanıcı bazlı kurulur. Başlat menüsü kısayolu eklenir, masaüstü kısayolu isteğe bağlıdır.
 3. Yeni sürümün kurulumunu eskisinin üstüne çalıştırman yeterli. Açık uygulama otomatik kapatılır. Kaldırırken profil verileri (yer imleri, geçmiş, parola kasası) varsayılan olarak korunur, silme sorulur.
 
-Sessiz kurulum için: `TURAN_Coin_1.1.0_Setup_x64.exe /VERYSILENT /NORESTART` (tüm kullanıcılar için `/ALLUSERS`, yönetici gerekir).
+Sessiz kurulum için: `TURAN_Coin_1.1.1_Setup_x64.exe /VERYSILENT /NORESTART` (tüm kullanıcılar için `/ALLUSERS`, yönetici gerekir).
 
 **Taşınabilir (ZIP)**
 
@@ -64,20 +64,20 @@ GitHub'da boş bir depo oluştur. Aşağıdaki örnekte `KULLANICI` yerine kendi
 git init -b main
 git add .
 git status --short
-git commit -m "TURAN Coin Browser 1.1.0"
+git commit -m "TURAN Coin Browser 1.1.1"
 git remote add origin https://github.com/AlperenKALAYCI/TuranBrowser.git
 git push -u origin main
 ```
 
-Yerel depoda commit ve `v1.1.0` etiketi zaten varsa ilk dört komutu atla. GitHub Actions ana dalı derler. **Actions → Windows build and release** çalışmasının başarılı olduğunu doğrula.
+Yerel depoda commit ve `v1.1.1` etiketi zaten varsa ilk dört komutu atla. GitHub Actions ana dalı derler. **Actions → Windows build and release** çalışmasının başarılı olduğunu doğrula.
 
 ## Release oluşturma
 
 İlk satırı yalnızca etiket henüz yoksa çalıştır. İkinci satır etiketi uzak depoya gönderir ve başarılı testlerden sonra GitHub Release yayımlar.
 
 ```powershell
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.1.1
+git push origin v1.1.1
 ```
 
 Etiket ve push adımlarını elle yapmak yerine `.\release.ps1` kullanabilirsin. Önce `.\release.ps1 -DryRun` ile yerel build ve testi dener, `.\release.ps1` ise dalı gönderir, `vX.Y.Z` etiketini oluşturur ve gönderir. Sürüm etiketi mevcutsa, çalışma ağacı temiz değilse veya CHANGELOG'da sürüm başlığı yoksa durur.

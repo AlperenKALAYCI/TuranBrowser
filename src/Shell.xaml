@@ -144,7 +144,7 @@
       <StackPanel x:Name="Pinned" Orientation="Horizontal" Height="43" Margin="12,0"/>
      </StackPanel>
     </Viewbox>
-    <TextBlock Text="TURAN COIN    /    1.1.0" FontSize="11" Foreground="#728DA0" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14"/>
+    <TextBlock Text="TURAN COIN    /    1.1.1" FontSize="11" Foreground="#728DA0" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14"/>
    </Grid>
   </Grid>
  </DockPanel>

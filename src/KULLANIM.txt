@@ -1,5 +1,5 @@
-﻿TURAN COIN  |  WEB TARAYICISI
-Sürüm 1.1.0  •  Türkçe  •  Windows x64
+TURAN COIN  |  WEB TARAYICISI
+Sürüm 1.1.1  •  Türkçe  •  Windows x64
 
 01  İlk açılış
 

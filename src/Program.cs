@@ -19,8 +19,8 @@ using System.Threading.Tasks;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 [assembly:AssemblyTitle("TURAN Coin Tarayıcı")]
-[assembly:AssemblyVersion("1.1.0.0")]
-[assembly:AssemblyInformationalVersion("1.1.0")]
+[assembly:AssemblyVersion("1.1.1.0")]
+[assembly:AssemblyInformationalVersion("1.1.1")]
 [assembly:AssemblyProduct("TURAN Coin")]
 namespace Turan {
  partial class Browser {

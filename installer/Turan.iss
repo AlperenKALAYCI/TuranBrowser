@@ -1,6 +1,6 @@
-; TURAN Coin Tarayici - Inno Setup 6.3+ kurulum betigi
+﻿; TURAN Coin Tarayici - Inno Setup 6.3+ kurulum betigi
 ; Dogrudan derlemeyin; build.ps1 surumu ve kaynak klasoru parametre olarak gecer:
-;   ISCC.exe /DAppVersion=1.1.0 /DSourceDir=..\bin /O..\artifacts installer\Turan.iss
+;   ISCC.exe /DAppVersion=1.1.1 /DSourceDir=..\bin /O..\artifacts installer\Turan.iss
 
 #ifndef AppVersion
   #error AppVersion tanimli degil. build.ps1 kullanin veya /DAppVersion=X.Y.Z verin.

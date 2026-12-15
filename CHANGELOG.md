@@ -1,5 +1,10 @@
 # Sürüm geçmişi
 
+## 1.1.1 · 15 Aralık 2026
+
+- Windows kurulum testinde, kaldırma sonrasında uygulama dosyaları ve kayıt girdileri ayrı ayrı doğrulanır.
+- Kullanıcının eklediği dosyalar ve profil verileri sessiz kaldırmada korunur.
+
 ## 1.1.0 · 15 Aralık 2026
 
 - Pencere denetimleri sekme şeridine taşındı. Ayarlar ve kasa pencerelerine koyu başlık eklendi.
