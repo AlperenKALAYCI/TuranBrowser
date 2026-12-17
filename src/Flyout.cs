@@ -47,6 +47,7 @@ namespace Turan {
    Command(m,"\uE8A3","Yakınlaştır","Ctrl++",()=>Zoom(.1),web);
    Command(m,"\uE71F","Uzaklaştır","Ctrl+−",()=>Zoom(-.1),web);
    Command(m,"\uE9A6","Gerçek boyut","Ctrl+0",()=>Zoom(0),web);
+   Command(m,"\uE740","Tam ekran","F11",ToggleFullScreen);
    Command(m,"\uE749","Yazdır","Ctrl+P",()=>active.Core?.ShowPrintUI(),web);
    Rule(m);
    Command(m,"\uE708","Arka plan sekmelerini uyut","",SleepOthers,tabs.Count>1);

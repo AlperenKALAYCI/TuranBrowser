@@ -74,8 +74,8 @@ namespace Turan {
    void Open(bool tab){if(list.SelectedItem is Link l){d.Close();if(tab)New(l.Url);else Navigate(l.Url);}}
    Filter();search.TextChanged+=(s,e)=>Filter();list.MouseDoubleClick+=(s,e)=>Open(false);
    var bar=Bar(body);ActionBtn(bar,"Aç",()=>Open(false),true).IsDefault=true;ActionBtn(bar,"Yeni sekmede aç",()=>Open(true));
-   ActionBtn(bar,"Kaldır",()=>{if(list.SelectedItem is Link l){source.Remove(l);Save();UpdateHome();Refresh();Filter();}});
-   if(!fav)ActionBtn(bar,"Geçmişi sil",()=>{if(Yes(d,"TURAN geçmiş listesi silinsin mi?")){source.Clear();closed.Clear();Save();Filter();}});
+   ActionBtn(bar,"Kaldır",()=>{if(list.SelectedItem is Link l){source.Remove(l);Purge();UpdateHome();Refresh();Filter();}});
+   if(!fav)ActionBtn(bar,"Geçmişi sil",()=>{if(Yes(d,"TURAN geçmiş listesi silinsin mi?")){source.Clear();closed.Clear();Purge();Filter();}});
    d.Loaded+=(s,e)=>search.Focus();d.ShowDialog();
   }
   void Settings(){
@@ -92,6 +92,8 @@ namespace Turan {
    }
    var history=Check("TURAN geçmişinde son 500 adresi tut",p.Remember);
    var restore=Check("Açılışta son sekmeleri geri getir (en fazla 50 adres)",p.Restore);
+   var updates=Check("Yeni sürümleri GitHub'dan otomatik kontrol et",p.CheckUpdates);
+   ActionBtn(body,"Varsayılan tarayıcı olarak ayarla",()=>RegisterBrowser(d));
    body.Children.Add(Note("Favoriler, geçmiş ve açık sekme adresleri yerel profilde şifresiz tutulur. WebView2 ayrıca site verilerini saklayabilir."));
    var clear=ActionBtn(body,"Geçmişi, çerezleri ve önbelleği temizle",()=>{});
    clear.Click+=async(s,e)=>{
@@ -104,15 +106,15 @@ namespace Turan {
      var temp=new Microsoft.Web.WebView2.Wpf.WebView2{Visibility=Visibility.Hidden};pages.Children.Add(temp);
      try{
       await temp.EnsureCoreWebView2Async(env);var old=tabs.ToArray();New();foreach(var t in old)Close(t);
-      closed.Clear();downloads.Clear();p.History.Clear();Save();
+      closed.Clear();downloads.Clear();p.History.Clear();Purge();
       await temp.CoreWebView2.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.AllProfile);
       clear.Content="Temizlendi";
      }finally{pages.Children.Remove(temp);temp.Dispose();}
     }catch(Exception ex){MessageBox.Show(d,"Temizlik tamamlanamadı. "+ex.Message);}finally{d.IsEnabled=true;}
    };
-   var actions=Bar(body);ActionBtn(actions,"Ayarları kaydet",()=>{p.Provider=provider.SelectedIndex;p.Idle=idle[minutes.SelectedIndex];p.Remember=history.IsChecked==true;p.Restore=restore.IsChecked==true;
+   var actions=Bar(body);ActionBtn(actions,"Ayarları kaydet",()=>{p.Provider=provider.SelectedIndex;p.Idle=idle[minutes.SelectedIndex];p.Remember=history.IsChecked==true;p.Restore=restore.IsChecked==true;p.CheckUpdates=updates.IsChecked==true;
     if(!p.Remember)p.History.Clear();if(p.Idle==0)foreach(var t in tabs.Where(x=>x.Sleeping)){t.Core?.Resume();t.Sleeping=false;}
-    Save();UpdateHome();Refresh();d.Close();},true);
+    if(p.Remember)Save();else Purge();UpdateHome();Refresh();d.Close();},true);
    ActionBtn(actions,"Vazgeç",d.Close);
    body.Children.Add(Note("TURAN Coin "+BrowserUpdate.Current+"   •   Windows x64   •   WebView2\n"+root));d.ShowDialog();
   }

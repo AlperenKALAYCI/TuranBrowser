@@ -15,7 +15,7 @@ namespace Turan {
  partial class Browser {
   int inProgress;
   readonly List<CoreWebView2DownloadOperation> downloads=new List<CoreWebView2DownloadOperation>();
-  async Task LoadPage(Tab t){
+  async Task LoadPage(Tab t,CoreWebView2NewWindowRequestedEventArgs popup=null){
    int id=++t.Generation;
    bool Alive()=>!closing&&id==t.Generation;
    t.Busy=true;t.Status="Web motoru başlatılıyor…";
@@ -32,7 +32,11 @@ namespace Turan {
     cfg.AreDefaultScriptDialogsEnabled=true;
     core.Profile.PreferredTrackingPreventionLevel=CoreWebView2TrackingPreventionLevel.Balanced;
     core.ServerCertificateErrorDetected+=(s,e)=>e.Action=CoreWebView2ServerCertificateErrorAction.Cancel;
-    core.LaunchingExternalUriScheme+=(s,e)=>e.Cancel=true;
+    core.LaunchingExternalUriScheme+=(s,e)=>{e.Cancel=true;if(Alive()&&t==active&&e.IsUserInitiated)AskExternal(e.Uri);};
+    core.ContainsFullScreenElementChanged+=(s,e)=>{if(Alive()&&t==active){pageFull=core.ContainsFullScreenElement;ApplyFullScreen();}};
+    core.WindowCloseRequested+=(s,e)=>{if(Alive()&&t.Popup)w.Dispatcher.BeginInvoke(new Action(()=>{
+     var back=t.Opener;bool wasActive=t==active;Close(t);if(wasActive&&tabs.Contains(back))Select(back);
+    }));};
     core.PermissionRequested+=(s,e)=>{
      e.SavesInProfile=false;e.State=CoreWebView2PermissionState.Deny;
      if(!Alive()||t!=active||!e.IsUserInitiated||!Profile.Valid(e.Uri)||Profile.Site(e.Uri)!=Profile.Site(core.Source)||new Uri(e.Uri).Scheme!="https")return;
@@ -46,8 +50,9 @@ namespace Turan {
      if(Yes(w,Profile.Site(e.Uri)+" için "+name+" erişimine bu defa izin verilsin mi?"))e.State=CoreWebView2PermissionState.Allow;
     };
     core.NewWindowRequested+=(s,e)=>{
-     e.Handled=true;if(!Alive()||!e.IsUserInitiated||!Profile.Valid(e.Uri))return;
-     string url=e.Uri;w.Dispatcher.BeginInvoke(new Action(()=>{if(!closing)New(url);}));
+     e.Handled=true;if(!Alive()||!e.IsUserInitiated)return;
+     if(External(e.Uri)){AskExternal(e.Uri);return;}
+     if(Profile.Valid(e.Uri)||e.Uri==""||e.Uri=="about:blank")OpenPopup(t,e);
     };
     core.DownloadStarting+=(s,e)=>{
      if(!Alive()){e.Cancel=true;return;}
@@ -60,7 +65,8 @@ namespace Turan {
      };op.StateChanged+=handler;
     };
     core.NavigationStarting+=(s,e)=>{
-     if(!Alive()||!Profile.Valid(e.Uri)){e.Cancel=true;return;}
+     if(Alive()&&External(e.Uri))return;
+     if(!Alive()||!(Profile.Valid(e.Uri)||(t.Popup&&e.Uri=="about:blank"))){e.Cancel=true;return;}
      t.Busy=true;t.Loaded=false;t.Status="Yükleniyor  ·  "+Profile.Site(e.Uri);Refresh();
     };
     core.StatusBarTextChanged+=(s,e)=>{
@@ -68,18 +74,19 @@ namespace Turan {
      if(Profile.Valid(core.StatusBarText))Txt("Status").Text=core.StatusBarText;
      else Txt("Status").Text=t.Status;
     };
-    core.SourceChanged+=(s,e)=>{if(Alive()&&Profile.Valid(core.Source)){t.Url=core.Source;Refresh(t==active&&!address.IsKeyboardFocusWithin);}};
+    core.SourceChanged+=(s,e)=>{
+     if(!Alive()||!Profile.Valid(core.Source))return;
+     t.Url=core.Source;Refresh(t==active&&!address.IsKeyboardFocusWithin);SaveSession();
+     if(!e.IsNewDocument){t.Title=TitleOf(t);AddHistory(t);}
+    };
     core.HistoryChanged+=(s,e)=>{if(Alive())Refresh();};
-    core.DocumentTitleChanged+=(s,e)=>{if(Alive()){t.Title=TitleOf(t);Refresh();}};
+    core.DocumentTitleChanged+=(s,e)=>{if(Alive()){t.Title=TitleOf(t);RenameHistory(t);Refresh();}};
     core.NavigationCompleted+=(s,e)=>{
      if(!Alive())return;t.Busy=false;t.Loaded=e.IsSuccess;
      if(Profile.Valid(core.Source))t.Url=core.Source;
      t.Title=TitleOf(t);
      t.Status=e.IsSuccess?Profile.Site(t.Url):"Sayfa yüklenemedi  ·  "+e.WebErrorStatus;
-     if(e.IsSuccess&&p.Remember&&Profile.Valid(t.Url)){
-      p.History.RemoveAll(l=>l.Url==t.Url);p.History.Insert(0,new Link{Name=DateTime.Now.ToString("dd.MM HH:mm")+"    "+t.Title,Url=t.Url});
-      if(p.History.Count>500)p.History.RemoveRange(500,p.History.Count-500);Save();
-     }
+     if(e.IsSuccess)AddHistory(t);
      Refresh();
     };
     core.ProcessFailed+=(s,e)=>{
@@ -87,7 +94,8 @@ namespace Turan {
      w.Dispatcher.BeginInvoke(new Action(()=>{if(Alive()){Release(t);t.Busy=false;t.Status="Sekme durdu. Yenilemek için F5 tuşuna basın.";Refresh();}}));
     };
     if(testing)Mock(core,env);
-    if(t==active)v.Focus();core.Navigate(t.Url);
+    if(t==active)v.Focus();
+    if(popup!=null)popup.NewWindow=core;else core.Navigate(t.Url);
    }catch(Exception ex){
     if(!Alive())return;
     Release(t);t.Busy=false;t.Status="Web motoru başlatılamadı. WebView2 Runtime kurulumunu kontrol edin.";
@@ -97,7 +105,8 @@ namespace Turan {
   string TitleOf(Tab t){
    string s=t.Core?.DocumentTitle??"";
    s=new string(s.Where(c=>!char.IsControl(c)&&char.GetUnicodeCategory(c)!=System.Globalization.UnicodeCategory.Format).Take(140).ToArray());
-   return string.IsNullOrWhiteSpace(s)?Profile.Site(t.Url):s;
+   if(!string.IsNullOrWhiteSpace(s))return s;
+   return Profile.Valid(t.Url)?Profile.Site(t.Url):"Yeni sekme";
   }
   void Downloads(){
    if(active.Core!=null){if(active.Core.IsDefaultDownloadDialogOpen)active.Core.CloseDefaultDownloadDialog();else active.Core.OpenDefaultDownloadDialog();return;}
@@ -140,6 +149,8 @@ namespace Turan {
    if(m==ModifierKeys.Alt&&key==Key.Left){if(active.Core?.CanGoBack==true)active.Core.GoBack();return true;}
    if(m==ModifierKeys.Alt&&key==Key.Right){if(active.Core?.CanGoForward==true)active.Core.GoForward();return true;}
    if(m==ModifierKeys.None&&key==Key.F5){Reload();return true;}
+   if(m==ModifierKeys.None&&key==Key.F11){ToggleFullScreen();return true;}
+   if(m==ModifierKeys.None&&key==Key.Escape&&userFull&&!pageFull){ToggleFullScreen();return true;}
    return false;
   }
  }

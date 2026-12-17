@@ -19,22 +19,24 @@ using System.Threading.Tasks;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 [assembly:AssemblyTitle("TURAN Coin Tarayıcı")]
-[assembly:AssemblyVersion("1.1.2.0")]
-[assembly:AssemblyInformationalVersion("1.1.2")]
+[assembly:AssemblyVersion("1.2.0.0")]
+[assembly:AssemblyInformationalVersion("1.2.0")]
 [assembly:AssemblyProduct("TURAN Coin")]
 namespace Turan {
  partial class Browser {
   [STAThread] static int Main(string[] args) {
    bool test=args.Length==1&&args[0]=="--test";
+   string startUrl=test?"":StartUrl(args);
    using(var guard=new Mutex(true,test?null:@"Local\TuranCoinBrowser.v1",out var unique)){
-    if(!unique){MessageBox.Show("TURAN Coin zaten açık. Açık pencereye geçin.");return 1;}
+    if(!unique){if(SendToRunning(startUrl))return 0;MessageBox.Show("TURAN Coin zaten açık. Açık pencereye geçin.");return 1;}
     try{
-     var app=new Application();var b=new Browser(test);
+     var app=new Application();var b=new Browser(test,startUrl);
      app.DispatcherUnhandledException+=(s,e)=>{if(test){b.Log(e.Exception.ToString());app.Shutdown(1);}else MessageBox.Show("İşlem tamamlanamadı.\n"+e.Exception.Message,"TURAN Coin");e.Handled=true;};
      if(test)b.w.Loaded+=async(s,e)=>await b.Tests();
+     else b.w.Loaded+=(s,e)=>{_=b.Listen();};
      int exitCode=app.Run(b.w);
      if(b.pendingUpdatePath!=null){
-      guard.ReleaseMutex();guard.Dispose();
+      guard.ReleaseMutex();
       LaunchApprovedUpdate(b.pendingUpdatePath,b.pendingUpdateMode);
      }
      return exitCode;
@@ -65,14 +67,15 @@ namespace Turan {
    b.Click+=(s,e)=>action();return b;
   }
   class Tab {
-   public WebView2 View;public string Url="",Title="Yeni sekme";public bool Loaded,Busy,Sleeping,Pending,Muted;public DateTime Last;public Border Frame;public TextBlock Caption;public string Status="Yeni sekme";public int Generation;
+   public WebView2 View;public bool Popup;public Tab Opener;public string Url="",Title="Yeni sekme";public bool Loaded,Busy,Sleeping,Pending,Muted;public DateTime Last;public Border Frame;public TextBlock Caption;public string Status="Yeni sekme";public int Generation;
    public CoreWebView2 Core=>View?.CoreWebView2;
   }
-  Browser(bool test){
+  Browser(bool test,string startUrl=""){
    testing=test;
    root=test?Path.Combine(Path.GetTempPath(),"TuranTest-"+Guid.NewGuid().ToString("N")):Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"TuranCoin","Browser");
    Directory.CreateDirectory(root);settings=Path.Combine(root,"profil.json");vaultFile=Path.Combine(root,"kasa.tcv");
-   p=Profile.Load(settings);
+   p=Profile.LoadSafe(settings,out var warning);
+   var crashed=ReadCrashSession();
    var a=Assembly.GetExecutingAssembly();
    using(var f=a.GetManifestResourceStream("shell"))w=(Window)XamlReader.Load(f);
    Application.Current.Resources=w.Resources;
@@ -92,7 +95,7 @@ namespace Turan {
    foreach(var box in new[]{query,address}) box.KeyDown+=(s,e)=>{if(e.Key==Key.Enter){Navigate(box.Text);e.Handled=true;}else if(e.Key==Key.Escape){address.Text=active.Url;active.View?.Focus();}};
    query.TextChanged+=(s,e)=>Txt("Hint").Visibility=query.Text.Length==0?Visibility.Visible:Visibility.Hidden;
    w.PreviewKeyDown+=(s,e)=>{if(!e.Handled)e.Handled=Shortcut(e.Key==Key.System?e.SystemKey:e.Key,Keyboard.Modifiers);};
-   w.Closing+=(s,e)=>{if(closing)return;if(inProgress>0&&!Yes(w,"İndirmeler devam ediyor. Kapatmak indirmeleri kesebilir. Kapatılsın mı?")){e.Cancel=true;return;}closing=true;clock.Stop();Save();ClearCopy();foreach(var t in tabs.ToArray())Release(t);};
+   w.Closing+=(s,e)=>{if(closing)return;if(inProgress>0&&!Yes(w,"İndirmeler devam ediyor. Kapatmak indirmeleri kesebilir. Kapatılsın mı?")){e.Cancel=true;return;}closing=true;clock.Stop();Save();try{File.Delete(SessionFile);}catch(IOException){}catch(UnauthorizedAccessException){}ClearCopy();foreach(var t in tabs.ToArray())Release(t);};
    clock.Tick+=(s,e)=>Tick();clock.Start();
    var cv=Get<Canvas>("Pattern");cv.SizeChanged+=(s,e)=>{
     cv.Children.Clear();foreach(int side in new[]{0,1})for(int i=0;i<5;i++){
@@ -113,8 +116,16 @@ namespace Turan {
    Tile("İndirmeler","\uE896",Downloads,teal);
    Tile("Parola kasası","\uE8D7",Passwords,gold);
    UpdateHome();Tick();
-   if(p.Restore)foreach(var url in p.Session)New(url,false);
-   if(tabs.Count==0)New();else Select(tabs[0]);
+   if(p.Restore)foreach(var url in crashed.Count>0?crashed:p.Session)New(url,false);
+   if(startUrl!="")New(startUrl);
+   else if(tabs.Count==0)New();else Select(tabs[0]);
+   if(!test)w.Loaded+=(s,e)=>{
+    if(warning!=null)MessageBox.Show(w,warning,"TURAN Coin");
+    if(!p.Restore&&crashed.Count>0&&Yes(w,"TURAN Coin düzgün kapanmamış. "+crashed.Count+" sekme yeniden açılsın mı?")){
+     foreach(var url in crashed)New(url,false);Select(tabs[tabs.Count-crashed.Count]);
+    }
+    sessionReady=true;SaveSession();
+   };
   }
   void Focus(TextBox box){box.Focus();box.SelectAll();}
   void UpdateHome(){
@@ -131,7 +142,7 @@ namespace Turan {
    if(p.Idle>0)foreach(var t in tabs.ToArray())if((DateTime.UtcNow-t.Last).TotalMinutes>=p.Idle)_=Suspend(t);
   }
   void Save(){
-   try{p.Session=p.Restore?tabs.Select(t=>t.Url).Where(Profile.Valid).Take(50).ToList():new List<string>();Store.Atomic(settings,Encoding.UTF8.GetBytes(Store.Json().Serialize(p)));}
+   try{p.Session=p.Restore?tabs.Select(t=>t.Url).Where(Profile.Valid).Take(50).ToList():new List<string>();Store.Atomic(settings,Encoding.UTF8.GetBytes(Store.Json().Serialize(p)),settings+".bak");}
    catch(Exception ex){MessageBox.Show(w,"Profil kaydedilemedi. "+ex.Message,"TURAN Coin");}
   }
   void New(string url="",bool select=true){
@@ -145,11 +156,12 @@ namespace Turan {
    t.Frame.MouseRightButtonUp+=(s,e)=>Context(t);
    tabs.Add(t);Get<StackPanel>("Tabs").Children.Add(t.Frame);
    if(select)Select(t);
+   SaveSession();
   }
   void Select(Tab t){
    if(!tabs.Contains(t))return;
-   if(active!=null&&active!=t){active.Last=DateTime.UtcNow;if(active.View!=null)active.View.Visibility=Visibility.Hidden;}
-   active=t;query.Clear();start.Visibility=t.Url==""?Visibility.Visible:Visibility.Collapsed;
+   if(active!=null&&active!=t){LeavePageFull(active);ApplyFullScreen();active.Last=DateTime.UtcNow;if(active.View!=null)active.View.Visibility=Visibility.Hidden;}
+   active=t;query.Clear();start.Visibility=t.Url==""&&!t.Popup?Visibility.Visible:Visibility.Collapsed;
    if(t.View!=null){t.View.Visibility=Visibility.Visible;if(t.Sleeping)t.Core?.Resume();t.Sleeping=false;t.View.Focus();}
    else if(t.Url!="")_=LoadPage(t);else Focus(query);
    Refresh(true);t.Frame.BringIntoView();
@@ -159,8 +171,10 @@ namespace Turan {
    int i=tabs.IndexOf(t);tabs.Remove(t);if(Profile.Valid(t.Url))closed.Push(t.Url);
    Get<StackPanel>("Tabs").Children.Remove(t.Frame);Release(t);
    if(active==t){active=null;if(tabs.Count==0)New();else Select(tabs[Math.Min(i,tabs.Count-1)]);}else Refresh();
+   SaveSession();
   }
   void Release(Tab t){
+   if(t==active){pageFull=false;ApplyFullScreen();}
    t.Generation++;t.Loaded=false;t.Sleeping=false;var v=t.View;t.View=null;if(v!=null){pages.Children.Remove(v);v.Dispose();}
   }
   void Refresh(bool reset=false){
@@ -187,7 +201,7 @@ namespace Turan {
   }
   void Reload(){if(active.Busy)active.Core?.Stop();else if(active.Core!=null)active.Core.Reload();else if(active.Url!="")Navigate(active.Url);else Focus(query);}
   async Task Suspend(Tab t){
-   if(t==active||t.Pending||t.Busy||t.Sleeping||t.Core==null||t.Core.IsDocumentPlayingAudio||inProgress>0)return;
+   if(t==active||t.Popup||tabs.Any(x=>x.Opener==t)||t.Pending||t.Busy||t.Sleeping||t.Core==null||t.Core.IsDocumentPlayingAudio||inProgress>0)return;
    t.Pending=true;
    try{
     var core=t.Core;bool ok=await core.TrySuspendAsync();

@@ -1,5 +1,15 @@
 # Sürüm geçmişi
 
+## 1.2.0 · 17 Aralık 2026
+
+- Video tam ekranı ve F11.
+- Açılır pencereler `window.opener` bağlantısını korur (Google ile giriş gibi akışlar).
+- Komut satırından URL, açık pencereye iletme ve varsayılan tarayıcı kaydı.
+- `mailto`, `tel`, Zoom, Teams, WhatsApp ve Telegram bağlantıları onayla açılır.
+- Bozuk profil yedekten geri yüklenir; beklenmedik kapanışta sekmeler geri açılabilir.
+- Site içi gezinmeler geçmişe yazılır.
+- Kurulu sürüm için 1.1.2 sürümünden gelen doğrulamalı güncelleme korunur; otomatik kontrol ayarlardan kapatılabilir.
+
 ## 1.1.2 · 15 Aralık 2026
 
 - Açılışta ve tarayıcı açıkken düzenli GitHub sürüm kontrolü; menüden elle kontrol.

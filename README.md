@@ -4,6 +4,13 @@
 
 Windows x64 için Türkçe, sekmeli bir masaüstü tarayıcısı. C# ve WPF arayüzü ilk web adresi açıldığında Microsoft Edge WebView2 motorunu başlatır.
 
+## 1.2.0 yenilikleri
+
+- F11 ve video tam ekranı.
+- Açılır pencereler ve Windows varsayılan tarayıcı kaydı.
+- İzinli dış uygulama bağlantıları için kullanıcı onayı.
+- Profil yedeği ve beklenmedik kapanıştan sonra sekme kurtarma.
+
 ## Kullanım
 
 **Kurulum ile (önerilen)**
@@ -12,7 +19,7 @@ Windows x64 için Türkçe, sekmeli bir masaüstü tarayıcısı. C# ve WPF aray
 2. Çalıştır. Varsayılan olarak yönetici yetkisi gerekmeden kullanıcı bazlı kurulur. Başlat menüsü kısayolu eklenir, masaüstü kısayolu isteğe bağlıdır.
 3. Yeni sürümün kurulumunu eskisinin üstüne çalıştırman yeterli. Açık uygulama otomatik kapatılır. Kaldırırken profil verileri (yer imleri, geçmiş, parola kasası) varsayılan olarak korunur, silme sorulur.
 
-Sessiz kurulum için: `TURAN_Coin_1.1.2_Setup_x64.exe /VERYSILENT /NORESTART` (tüm kullanıcılar için `/ALLUSERS`, yönetici gerekir).
+Sessiz kurulum için: `TURAN_Coin_1.2.0_Setup_x64.exe /VERYSILENT /NORESTART` (tüm kullanıcılar için `/ALLUSERS`, yönetici gerekir).
 
 **Taşınabilir (ZIP)**
 
@@ -26,7 +33,7 @@ Windows 10 veya 11 x64, [.NET Framework 4.8](https://dotnet.microsoft.com/downlo
 
 ## Güncellemeler
 
-1.1.1 ve daha eski sürümlerden geçiş için 1.1.2 kurulumunu bir kez elle çalıştır.
+1.1.1 ve daha eski sürümlerden geçiş için 1.2.0 kurulumunu bir kez elle çalıştır.
 1.1.2 ve sonrası, açılıştan kısa süre sonra ve uygulama açıkken düzenli olarak
 GitHub'daki kararlı sürümleri kontrol eder. Elle kontrol: **Üç nokta → Güncellemeleri kontrol et**.
 Kurulu sürüm güncellemeyi onayla indirir, SHA-256 bütünlük kontrolü yapar ve ikinci

@@ -68,7 +68,7 @@
   </Style>
  </Window.Resources>
  <DockPanel>
-  <Grid DockPanel.Dock="Top" Height="46" Background="#08121D">
+  <Grid x:Name="TopBar" DockPanel.Dock="Top" Height="46" Background="#08121D">
    <StackPanel x:Name="WindowButtons" HorizontalAlignment="Right" Orientation="Horizontal">
     <Border Width="1" Margin="0,13,6,13" Background="#28404F"/>
     <Button x:Name="Minimize" Style="{StaticResource caption}" Content="&#xE921;" ToolTip="Simge durumuna küçült" AutomationProperties.Name="Simge durumuna küçült"/>
@@ -82,7 +82,7 @@
     <ScrollViewer x:Name="TabScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"><StackPanel x:Name="Tabs" Orientation="Horizontal"/></ScrollViewer>
    </DockPanel>
   </Grid>
-  <Border DockPanel.Dock="Top" Background="#122231" BorderBrush="#263B4A" BorderThickness="0,0,0,1" Padding="9,7">
+  <Border x:Name="ToolBar" DockPanel.Dock="Top" Background="#122231" BorderBrush="#263B4A" BorderThickness="0,0,0,1" Padding="9,7">
    <DockPanel>
     <Button x:Name="Back" Style="{StaticResource icon}" Content="&#xE72B;" ToolTip="Geri  Alt+Sol"/>
     <Button x:Name="Forward" Style="{StaticResource icon}" Content="&#xE72A;" ToolTip="İleri  Alt+Sağ"/>
@@ -100,7 +100,7 @@
     </Border>
    </DockPanel>
   </Border>
-  <Border DockPanel.Dock="Bottom" Background="#0A1722" BorderBrush="#203543" BorderThickness="0,1,0,0" Padding="16,5">
+  <Border x:Name="StatusBar" DockPanel.Dock="Bottom" Background="#0A1722" BorderBrush="#203543" BorderThickness="0,1,0,0" Padding="16,5">
    <DockPanel>
     <StackPanel x:Name="Memory" Orientation="Horizontal" DockPanel.Dock="Right" Margin="18,0,0,0">
      <Border Width="1" Background="#2F4757" Margin="0,1,16,1"/>
@@ -144,7 +144,7 @@
       <StackPanel x:Name="Pinned" Orientation="Horizontal" Height="43" Margin="12,0"/>
      </StackPanel>
     </Viewbox>
-    <TextBlock Text="TURAN COIN    /    1.1.2" FontSize="11" Foreground="#728DA0" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14"/>
+    <TextBlock Text="TURAN COIN    /    1.2.0" FontSize="11" Foreground="#728DA0" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,14"/>
    </Grid>
   </Grid>
  </DockPanel>

@@ -14,6 +14,7 @@
     <Reference Include="Microsoft.Web.WebView2.Wpf"><HintPath>..\.deps\Microsoft.Web.WebView2.Wpf.dll</HintPath><Private>True</Private></Reference>
     <Content Include="..\.deps\WebView2Loader.dll"><Link>WebView2Loader.dll</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
     <Compile Include="*.cs"/><EmbeddedResource Include="Turan.png"><LogicalName>coin</LogicalName></EmbeddedResource>
+
     <EmbeddedResource Include="Shell.xaml"><LogicalName>shell</LogicalName></EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>

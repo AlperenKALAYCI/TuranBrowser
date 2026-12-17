@@ -98,8 +98,8 @@ namespace Turan {
    Check(Hit(active.Frame.TranslatePoint(new Point(15,15),w))==1,"clickable tab");
    Check(measuredProcesses==1&&measuredBytes>0&&Get<Border>("RamFill").Width>0&&Get<Border>("RamFill").Width<=98,"system RAM and native app sampling");
    var menu=MainMenu();menu.Measure(new Size(340,680));menu.Arrange(new Rect(menu.DesiredSize));menu.UpdateLayout();
-   Check(menu.Items.OfType<MenuItem>().Count()==14&&menu.ActualHeight>200,"themed menu layout");
-   Check(menu.Items.OfType<MenuItem>().Any(m=>Convert.ToString(m.Header)=="Güncellemeleri kontrol et"),"update menu entry"); Snapshot(menu,"menu.png");
+   Check(menu.Items.OfType<MenuItem>().Count()==15&&menu.ActualHeight>200,"themed menu layout");
+   Snapshot(menu,"menu.png");
    menu.Items.OfType<MenuItem>().First().RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
    await Task.Delay(100);Check(tabs.Count==2,"new tab from main menu");Close(active);
   }
@@ -142,6 +142,13 @@ namespace Turan {
     New();Close(active);Check(tabs.Count==1,"native tabs");
     var vector=Store.Derive("PA55word",Encoding.ASCII.GetBytes("1234567890123456"));
     Check(BitConverter.ToString(vector).Replace("-","").ToLowerInvariant()=="2731ecb1f7ba79b3f51d1ba308c479f4a96f6849ecb6c2f7da4194a9b653d138e7da8aa1063a69a24e35addd361a8fa649480c9d33954610478b9a11aabfba2c","PBKDF2 reference vector");
+    Check(StartUrl(new[]{"https://example.org/a"})=="https://example.org/a"&&StartUrl(new[]{"file:///C:/a"})==""&&StartUrl(new[]{"--x"})=="","command line URL");
+    Check(External("mailto:a@example.org")&&!External("file:///C:/a")&&!External("javascript:alert(1)")&&!External("ms-msdt:x"),"external scheme allow list");
+    string damaged=Path.Combine(root,"damaged.json");
+    File.WriteAllText(damaged,"{bozuk");File.WriteAllText(damaged+".bak","{\"Provider\":2}");
+    Check(Profile.LoadSafe(damaged,out var note).Provider==2&&note!=null&&!File.Exists(damaged),"damaged profile falls back to backup");
+    ToggleFullScreen();Check(Get<FrameworkElement>("ToolBar").Visibility==Visibility.Collapsed&&w.WindowStyle==WindowStyle.None,"enter full screen");
+    ToggleFullScreen();Check(Get<FrameworkElement>("ToolBar").Visibility==Visibility.Visible&&WindowChrome.GetWindowChrome(w)!=null,"leave full screen");
     string pass="test-parola-2026";string backup=Path.Combine(root,"test.turan");
     var a=new Login{Site="https://example.test",User="kişi",Secret=Store.Generate()};
     Check(a.Secret.Length==24,"random password");

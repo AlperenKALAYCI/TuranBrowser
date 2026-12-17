@@ -16,6 +16,7 @@ namespace Turan {
  public class Profile {
   public int Provider{get;set;}=1; public int Idle{get;set;}=2;
   public int SearchVersion{get;set;}
+  public bool CheckUpdates{get;set;}=true;
   public bool Remember{get;set;}=true; public bool Restore{get;set;}=false;
   public List<Link> Stars{get;set;}=new List<Link>();
   public List<Link> History{get;set;}=new List<Link>();
@@ -37,6 +38,22 @@ namespace Turan {
    }
    return Prefix[Provider]+Uri.EscapeDataString(q);
   }
+  // Bozuk profil kenara alınır; yedek, o da yoksa temiz profil kullanılır.
+  public static Profile LoadSafe(string path,out string warning){
+   warning=null;
+   bool Damaged(Exception ex)=>ex is ArgumentException||ex is InvalidDataException||ex is InvalidOperationException||ex is FormatException||ex is InvalidCastException||ex is NullReferenceException||ex is OverflowException;
+   string backup=path+".bak";
+   if(File.Exists(path)){
+    try{return Load(path);}
+    catch(Exception ex) when(Damaged(ex)){File.Move(path,path+".bozuk-"+DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));}
+   }else if(!File.Exists(backup))return Load(path);
+   if(File.Exists(backup)){
+    try{var old=Load(backup);warning="Profil dosyası okunamadı. Son yedek geri yüklendi.";return old;}
+    catch(Exception ex) when(Damaged(ex)){}
+   }
+   warning="Profil dosyası okunamadı. Temiz bir profille açıldı; bozuk dosya profil klasöründe saklandı.";
+   return new Profile{SearchVersion=1};
+  }
   public static Profile Load(string path){
    if(!File.Exists(path))return new Profile{SearchVersion=1};
    var p=Store.Json().Deserialize<Profile>(File.ReadAllText(path));
@@ -57,11 +74,11 @@ namespace Turan {
  }
  public static class Store {
   public static JavaScriptSerializer Json()=>new JavaScriptSerializer{MaxJsonLength=16777216,RecursionLimit=10};
-  public static void Atomic(string path,byte[] data){
+  public static void Atomic(string path,byte[] data,string backup=null){
    string tmp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
    try {
     using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){f.Write(data,0,data.Length);f.Flush(true);}
-    if(File.Exists(path))File.Replace(tmp,path,null);else File.Move(tmp,path);
+    if(File.Exists(path))File.Replace(tmp,path,backup);else File.Move(tmp,path);
    } finally {if(File.Exists(tmp))File.Delete(tmp);}
   }
   public static byte[] Random(int len){var b=new byte[len];using(var rng=RandomNumberGenerator.Create())rng.GetBytes(b);return b;}

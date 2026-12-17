@@ -171,6 +171,7 @@ namespace Turan {
   bool UpdateYes(string message)=>MessageBox.Show(w,message,"TuranBrowser | Güncellemeler",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;
   async Task CheckUpdates(bool manual){
    if(testing||closing)return;
+   if(!manual&&!p.CheckUpdates)return;
    if(updateBusy){if(manual)UpdateNote("Güncelleme kontrolü veya indirmesi zaten sürüyor.");return;}
    updateBusy=true;
    string downloaded=null;
