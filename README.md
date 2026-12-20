@@ -1,61 +1,42 @@
-<p align="center"><img src="src/Turan.png" width="108" height="108" alt="TURAN Coin"></p>
-
 # TuranBrowser
 
-Windows x64 için Türkçe, sekmeli bir masaüstü tarayıcısı. C# ve WPF arayüzü ilk web adresi açıldığında Microsoft Edge WebView2 motorunu başlatır.
+Windows 10 ve 11 (x64) için, Microsoft Edge WebView2 tabanlı masaüstü tarayıcısı. Sekmeleri çalışma alanlarına ayırabilir, iki sayfayı yan yana açabilir ve RAM kullanımını tarayıcıdan izleyebilirsiniz.
 
-## 1.2.0 yenilikleri
+**Güncel kararlı sürüm: v2.2.1**
 
-- F11 ve video tam ekranı.
-- Açılır pencereler ve Windows varsayılan tarayıcı kaydı.
-- İzinli dış uygulama bağlantıları için kullanıcı onayı.
-- Profil yedeği ve beklenmedik kapanıştan sonra sekme kurtarma.
+[Windows x64 kurulumunu indir (.exe)](https://github.com/AlperenKALAYCI/TuranBrowser/releases/download/v2.2.1/TURAN_Coin_2.2.1_Setup_x64.exe) · [Taşınabilir paketi indir (.zip)](https://github.com/AlperenKALAYCI/TuranBrowser/releases/download/v2.2.1/TURAN_Coin_2.2.1_Windows_x64.zip) · [Tüm sürümler ve önizlemeler](https://github.com/AlperenKALAYCI/TuranBrowser/releases)
 
-## Kullanım
+## v2.2.1’de neler var?
 
-**Kurulum ile (önerilen)**
+- **Sekmeler ve çalışma alanları:** Dikey sekmeler, sekme grupları, bölünmüş ekran ve oturum kurtarma.
+- **Okuma ve gezinme:** Okuma modu, sayfa karartma, F11 ile tam ekran, yer imleri, geçmiş ve indirme yöneticisi.
+- **Kısayollar ve görünüm:** Komut paleti, QR kod oluşturma, ekran görüntüsü, fare hareketleri, temalar ve arayüz ölçeği. İngilizce arayüz çevirisi henüz tamamlanmadı.
+- **Bellek yönetimi:** RAM paneli, sekme uyutma ve **Bellekten çıkar** seçeneği. Bellekten çıkarılan bir sayfada kaydedilmemiş form verileri kaybolabilir.
+- **Bağlantı araçları:** Vekil sunucu ayarları, bağlantı göstergesi ve IPv4/IPv6 karşılaştırması. Bunlar VPN değildir ve DNS veya WebRTC sızıntı testi yapmaz.
+- **Coin paneli:** Fiyat ve açık adres bakiyesi gibi salt okunur sorgular. Canlı WalletConnect eşleştirmesi kararlı sürümde kapalıdır.
 
-1. GitHub'da **Releases** bölümüne gir ve `TURAN_Coin_X.Y.Z_Setup_x64.exe` dosyasını indir.
-2. Çalıştır. Varsayılan olarak yönetici yetkisi gerekmeden kullanıcı bazlı kurulur. Başlat menüsü kısayolu eklenir, masaüstü kısayolu isteğe bağlıdır.
-3. Yeni sürümün kurulumunu eskisinin üstüne çalıştırman yeterli. Açık uygulama otomatik kapatılır. Kaldırırken profil verileri (yer imleri, geçmiş, parola kasası) varsayılan olarak korunur, silme sorulur.
+## Kurulum ve güncelleme
 
-Sessiz kurulum için: `TURAN_Coin_1.2.0_Setup_x64.exe /VERYSILENT /NORESTART` (tüm kullanıcılar için `/ALLUSERS`, yönetici gerekir).
+**Gereksinimler:** Windows 10/11 x64, [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48) ve [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-**Taşınabilir (ZIP)**
+| Paket | Ne yapmalıyım? |
+| --- | --- |
+| **Kurulum (.exe)** | Kurulum dosyasını çalıştırın ve sihirbazı izleyin. Varsayılan kullanıcı bazlı kurulum yönetici yetkisi gerektirmez. |
+| **Taşınabilir (.zip)** | Arşivin tamamını bir klasöre çıkarın ve `Turan.exe` dosyasını açın. Güncelleme için yeni ZIP’i elle indirip ayıklayın. |
+| **Mevcut kurulum** | **Üç nokta → Güncellemeleri kontrol et**. İndirme ve kurulum için onay istenir. Güncelleyici kararlı sürümleri alır; önizlemeleri almaz. |
 
-1. Windows x64 ZIP dosyasını indir.
-2. Tüm arşivi aynı klasöre çıkar. Üç DLL dosyasını uygulamayla birlikte tut.
-3. `Turan.exe` dosyasını çalıştır. Önceki sürüm açıksa önce kapat.
+Kararlı sürümden yükseltme sırasında mevcut profil, yer imleri, geçmiş ve parola kasası korunur. Ayrı önizleme profilleri otomatik olarak birleştirilmez. Güncelleme menüsü olmayan eski sürümlerde güncel `.exe` paketini elle çalıştırabilirsiniz.
 
-Kurulum sihirbazı .NET Framework 4.8 yoksa durur, WebView2 Runtime yoksa indirme sayfasını açmayı önerir. Her iki paket de kod imzası taşımadığı için Windows SmartScreen uyarı gösterebilir; `.sha256` dosyasıyla doğrulayabilirsin.
+**İndirmeyi doğrulama:** Paketler dijital olarak imzalanmadığı için Windows uyarı gösterebilir. Yalnızca resmî [kararlı sürüm sayfasından](https://github.com/AlperenKALAYCI/TuranBrowser/releases/latest) indirin. PowerShell’de `Get-FileHash .\TURAN_Coin_2.2.1_Setup_x64.exe -Algorithm SHA256` çıktısını **Assets** altındaki ilgili `.sha256` dosyasıyla karşılaştırın. SHA-256 dosya bütünlüğünü kontrol eder; dijital imza yerine geçmez.
 
-Windows 10 veya 11 x64, [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48) ve güncel [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) gerekir. TURAN uygulaması kod imzası taşımıyor.
+## Veriler ve geri bildirim
 
-## Güncellemeler
+- Kararlı profil `%LOCALAPPDATA%\TuranCoin\Browser` altında saklanır. Yer imleri ve geçmiş, parola kasasından ayrı ve şifresiz saklanır. Parola kasası bağımsız bir güvenlik denetiminden geçmedi; unutulan ana parola kurtarılamaz.
+- Hata bildirirken [Issues](https://github.com/AlperenKALAYCI/TuranBrowser/issues) bölümüne sürüm numarasını, Windows sürümünü ve hatanın nasıl oluştuğunu yazın. Profil dosyası, tarama geçmişi, şifre veya özel anahtar paylaşmayın.
+- Kurulum için **Assets** bölümündeki EXE veya ZIP’i kullanın. GitHub’ın otomatik **Source code** arşivleri v2.2.1 kurulum paketinin derleme kaynakları değildir. Üçüncü taraf bileşenleri için [bildirim dosyasına](./THIRD-PARTY-NOTICES.txt) bakın.
 
-1.1.1 ve daha eski sürümlerden geçiş için 1.2.0 kurulumunu bir kez elle çalıştır.
-1.1.2 ve sonrası, açılıştan kısa süre sonra ve uygulama açıkken düzenli olarak
-GitHub'daki kararlı sürümleri kontrol eder. Elle kontrol: **Üç nokta → Güncellemeleri kontrol et**.
-Kurulu sürüm güncellemeyi onayla indirir, SHA-256 bütünlük kontrolü yapar ve ikinci
-onayla normal Windows kurulumunu açar. Taşınabilir sürümde resmi GitHub sürüm
-sayfası açılır; ZIP'i kullanıcı yeniler. Taslaklar ve ön sürümler alınmaz.
+## English quick start
 
-## Temel özellikler
+TuranBrowser is a WebView2-based browser for Windows 10 and 11 x64. The [latest stable release](https://github.com/AlperenKALAYCI/TuranBrowser/releases/latest) includes vertical tabs, tab groups, workspaces, split view, reading mode and per-tab memory controls. English UI translation is not complete yet.
 
-- Sekmelerle bütünleşik küçültme, büyütme, geri yükleme ve kapatma düğmeleri. Boş üst şeritten pencereyi taşıyabilirsin.
-- Koyu üç nokta menüsü, yer imleri, geçmiş, indirmeler ve parola kasası.
-- Varsayılan Google araması. **Ayarlar ve gizlilik → Arama motoru** bölümünden DuckDuckGo veya Bing seçilebilir. 1.0 profilindeki DuckDuckGo ayarı güncellemede bir kez Google'a geçer. Bing seçimi korunur.
-- Arka plan sekmelerini uyutma ve isteğe bağlı oturum geri yükleme.
-- Alt şeritte **TURAN** değeri, ana uygulamanın ve erişilebilen WebView2 işlemlerinin çalışma kümeleri toplamını gösterir. Paylaşılan sayfalar birden fazla sayılabilir. **Sistem RAM** çubuğu tüm bilgisayarın fiziksel bellek doluluğunu gösterir. Örnekleme aralığı üç saniyedir. Simge durumunda ölçüm durur.
-
-[Kullanım kılavuzu](src/KULLANIM.txt) · [Sürüm geçmişi](CHANGELOG.md) · [Üçüncü taraf bileşenleri](THIRD-PARTY-NOTICES.txt)
-
-## Yerel veriler
-
-Profil dizini `%LOCALAPPDATA%\TuranCoin\Browser`. Favoriler ve gezinme geçmişi şifresiz profil dosyasında saklanır. Uygulama form verilerini otomatik toplamaz. Kasa kayıtları elle eklenir. Kasa ve yedekler için farklı parolalar kullanabilirsin. Unutulan ana parola kurtarılamaz.
-
-Kasa bağımsız güvenlik denetiminden geçmedi. Gerçek hesap bilgilerini, profil klasörünü, özel anahtarları ya da yedek dosyalarını Git'e veya hata raporlarına ekleme.
-
-## Dağıtım
-
-Bu depoda üçüncü taraf bileşenlerinin şartları [bildirim dosyasında](THIRD-PARTY-NOTICES.txt) belirtilir. Proje sahibi kaynak kodu için ayrıca bir açık kaynak lisansı seçmemiştir.
+Download the Windows installer or extract the entire portable ZIP and run `Turan.exe`. Both packages require .NET Framework 4.8 and the WebView2 Evergreen Runtime. In an installed copy, use **three-dot menu → Check for updates**. Portable builds must be refreshed manually. The packages are unsigned; SHA-256 files are available under **Assets**.
