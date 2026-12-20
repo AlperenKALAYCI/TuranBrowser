@@ -1,42 +1,63 @@
-# TuranBrowser
+# Turan Browser
 
-Windows 10 ve 11 (x64) için, Microsoft Edge WebView2 tabanlı masaüstü tarayıcısı. Sekmeleri çalışma alanlarına ayırabilir, iki sayfayı yan yana açabilir ve RAM kullanımını tarayıcıdan izleyebilirsiniz.
+[English quick start](#english-quick-start) · [Sürüm geçmişi](#sürüm-geçmişi) · [Sorun bildir](https://github.com/AlperenKALAYCI/TuranBrowser/issues)
 
-**Güncel kararlı sürüm: v2.2.1**
+**Turan Browser**, Windows 10/11 x64 için Microsoft Edge WebView2 tabanlı bir masaüstü tarayıcısıdır. Sekmeleri çalışma alanlarına ayırabilir, iki sayfayı yan yana açabilir ve RAM kullanımını tarayıcıdan izleyebilirsiniz.
 
-[Windows x64 kurulumunu indir (.exe)](https://github.com/AlperenKALAYCI/TuranBrowser/releases/download/v2.2.1/TURAN_Coin_2.2.1_Setup_x64.exe) · [Taşınabilir paketi indir (.zip)](https://github.com/AlperenKALAYCI/TuranBrowser/releases/download/v2.2.1/TURAN_Coin_2.2.1_Windows_x64.zip) · [Tüm sürümler ve önizlemeler](https://github.com/AlperenKALAYCI/TuranBrowser/releases)
+**Güncel kararlı sürüm: [v2.4.2](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/v2.4.2)**
 
-## v2.2.1’de neler var?
+[Windows kurulum EXE’si](https://github.com/AlperenKALAYCI/TuranBrowser/releases/download/v2.4.2/TURAN_Coin_2.4.2_Setup_x64.exe) · [Taşınabilir ZIP](https://github.com/AlperenKALAYCI/TuranBrowser/releases/download/v2.4.2/TURAN_Coin_2.4.2_Windows_x64.zip) · [Tüm yayımlar](https://github.com/AlperenKALAYCI/TuranBrowser/releases)
 
-- **Sekmeler ve çalışma alanları:** Dikey sekmeler, sekme grupları, bölünmüş ekran ve oturum kurtarma.
-- **Okuma ve gezinme:** Okuma modu, sayfa karartma, F11 ile tam ekran, yer imleri, geçmiş ve indirme yöneticisi.
-- **Kısayollar ve görünüm:** Komut paleti, QR kod oluşturma, ekran görüntüsü, fare hareketleri, temalar ve arayüz ölçeği. İngilizce arayüz çevirisi henüz tamamlanmadı.
-- **Bellek yönetimi:** RAM paneli, sekme uyutma ve **Bellekten çıkar** seçeneği. Bellekten çıkarılan bir sayfada kaydedilmemiş form verileri kaybolabilir.
-- **Bağlantı araçları:** Vekil sunucu ayarları, bağlantı göstergesi ve IPv4/IPv6 karşılaştırması. Bunlar VPN değildir ve DNS veya WebRTC sızıntı testi yapmaz.
-- **Coin paneli:** Fiyat ve açık adres bakiyesi gibi salt okunur sorgular. Canlı WalletConnect eşleştirmesi kararlı sürümde kapalıdır.
+## Kararlı sürümde öne çıkanlar
+
+| Alan | Kullanım |
+| --- | --- |
+| Sekmeler ve çalışma alanları | Dikey sekmeler, gruplar, bölünmüş ekran ve oturum kurtarma. |
+| Gezinme ve okuma | Favoriler, geçmiş, indirme yöneticisi, okuma modu ve F11 tam ekran. |
+| Bellek | RAM paneli, sekme uyutma ve **Bellekten çıkar**. Bellekten çıkarılan sayfalarda kaydedilmemiş formlar kaybolabilir. |
+| Reklam ve izleyiciler | Yerleşik filtreler ve ayrı uBlock Origin Lite eklentisi. **Ctrl+Shift+D → uBlock Origin Lite → Kur**. Değişiklikten sonra sayfayı yenileyin. Tüm sitelerde, özellikle video platformlarında her reklamın engellenmesi garanti edilmez. |
+| Bağlantı | Vekil sunucu ayarları ve IPv4/IPv6 karşılaştırması. VPN değildir; DNS veya WebRTC sızıntı kontrolü yapmaz. |
+| TURAN Asistan ve Coin | Asistan isteğe bağlıdır; uzaktaki sağlayıcıya yalnızca onayladığınız metni gönderin. Coin paneli salt okunur sorgular içindir; canlı WalletConnect eşleştirmesi kararlı pakette kapalıdır. |
 
 ## Kurulum ve güncelleme
 
-**Gereksinimler:** Windows 10/11 x64, [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48) ve [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+- **Gereksinimler:** Windows 10/11 x64, [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48) ve [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+- **EXE:** Release sayfasında **Assets** bölümündeki Windows kurucusunu açın. Tarihsel dosya adındaki `TURAN_Coin` ibaresi normaldir.
+- **ZIP:** Arşivin tamamını ayrı bir klasöre çıkarın ve `Turan.exe` dosyasını açın. Taşınabilir sürümü yeni ZIP ile elle güncelleyin.
+- **Kurulu kararlı sürüm:** Üç nokta → **Güncellemeleri kontrol et**. Önizlemeler kararlı kanaldan dağıtılmaz. Sürüm değiştirmeden önce profil yedeği alın; ayrı önizleme profilleri otomatik birleşmez.
+- **Dosya doğrulaması:** Kararlı paket kod imzası taşımaz; Windows uyarı gösterebilir. Paketleri resmî Releases sayfasından alın ve PowerShell `Get-FileHash -Algorithm SHA256 <dosya>` çıktısını Assets altındaki ilgili özetle karşılaştırın. Özet, yayıncı imzasının yerine geçmez. GitHub’ın otomatik **Source code** arşivleri kurulum paketi değildir.
 
-| Paket | Ne yapmalıyım? |
+## Sürüm geçmişi
+
+Önizlemeler deneme içindir; günlük kullanım için kararlı paketi tercih edin. Özellikler kendi sürümüne aittir.
+
+| Sürüm (eskiden yeniye) | Öne çıkan değişiklik |
 | --- | --- |
-| **Kurulum (.exe)** | Kurulum dosyasını çalıştırın ve sihirbazı izleyin. Varsayılan kullanıcı bazlı kurulum yönetici yetkisi gerektirmez. |
-| **Taşınabilir (.zip)** | Arşivin tamamını bir klasöre çıkarın ve `Turan.exe` dosyasını açın. Güncelleme için yeni ZIP’i elle indirip ayıklayın. |
-| **Mevcut kurulum** | **Üç nokta → Güncellemeleri kontrol et**. İndirme ve kurulum için onay istenir. Güncelleyici kararlı sürümleri alır; önizlemeleri almaz. |
+| [1.0.0 arşivi](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/archive-1.0.0) | İlk dağıtım: sekmeler, favoriler, geçmiş ve yerel parola kasası. |
+| [1.1.0](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/v1.1.0) · [1.1.1](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/v1.1.1) · [1.1.2](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/v1.1.2) | Windows kurulumu, profil korumalı kaldırma ve doğrulamalı güncelleme kontrolü. |
+| [1.2.0](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/v1.2.0) | Tam ekran, varsayılan tarayıcı, bağlantı yönlendirme ve profil kurtarma. |
+| [1.3.0](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-1.3.0) · [1.4.0](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-1.4.0) · [1.5.0](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-1.5.0) · [1.6.0](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-1.6.0) önizlemeleri | Adres çubuğu ve sekmeler, seçili veri aktarımı ve yedek, filtreler ve izinler, TURAN Asistan. |
+| [2.0.0](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/v2.0.0) | Tarayıcı ve asistan özellikleri ile salt okunur Coin paneli. |
+| [2.1.0](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.1.0) · [2.2.0](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.2.0) önizlemeleri | Vekil sunucu ve IP kontrolü, çalışma alanları, bölünmüş ekran, okuma ve arayüz araçları. |
+| [2.2.1](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/v2.2.1) | RAM ve sekme belleği, hassas alanların ekran görüntüsü koruması. |
+| [2.3.0 önizleme](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.3.0) | Yerleşik reklam/izleyici filtreleri, site istisnaları ve yerel eklenti mağazası. |
+| [2.4.0 önizleme](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.4.0) | Oturum geri yükleme, sekme sınırları ve ihtiyaca göre yükleme. |
+| [2.4.1 önizleme](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.4.1) | Turan Browser markası ve sekme site simgeleri. |
+| [2.4.2 kararlı](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/v2.4.2) | uBlock Origin Lite ve kararlı kurulumun yükseltme doğrulaması. |
+| [2.4.2 pencere önizlemesi](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.4.2-windows) | Ayrı normal ve gizli pencereler. Bu paket 2.4.2 kararlı ile aynı değil. |
+| [2.5.0 önizleme](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.5.0) | Gizlilik Merkezi, izin tercihleri ve erişilebilirlik iyileştirmeleri. |
+| [2.6.0 önizleme](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.6.0) | Site izinleri, kamera/mikrofon göstergeleri ve tek seferlik kararlar. |
+| [2.8.0 önizleme](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.8.0) | Geri bildirim önizlemesi, yerel başvuru taslakları ve güncelleme incelemesi. |
+| [2.8.1 önizleme](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.8.1) | Kişisel/iş profili, şifreli gezinme verileri ve seçili temizleme. |
+| [2.9.0 önizleme](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/preview-2.9.0) | Hizmetler ve Paylaşım paneli, OpenAI gönderim başına onay ve salt okunur Coin. |
+| 3.0.0 · 3.0.1 (henüz yayımlanmadı) | 3.0.0: GPC tercihi ve yayın kontrolleri. 3.0.1: hızlı ilk sayfa/sekme hazırlığı ve **Turan Browser.exe** işlem adı; Microsoft WebView2 alt işlemleri kendi adını korur. |
 
-Kararlı sürümden yükseltme sırasında mevcut profil, yer imleri, geçmiş ve parola kasası korunur. Ayrı önizleme profilleri otomatik olarak birleştirilmez. Güncelleme menüsü olmayan eski sürümlerde güncel `.exe` paketini elle çalıştırabilirsiniz.
+## Gizlilik ve destek
 
-**İndirmeyi doğrulama:** Paketler dijital olarak imzalanmadığı için Windows uyarı gösterebilir. Yalnızca resmî [kararlı sürüm sayfasından](https://github.com/AlperenKALAYCI/TuranBrowser/releases/latest) indirin. PowerShell’de `Get-FileHash .\TURAN_Coin_2.2.1_Setup_x64.exe -Algorithm SHA256` çıktısını **Assets** altındaki ilgili `.sha256` dosyasıyla karşılaştırın. SHA-256 dosya bütünlüğünü kontrol eder; dijital imza yerine geçmez.
-
-## Veriler ve geri bildirim
-
-- Kararlı profil `%LOCALAPPDATA%\TuranCoin\Browser` altında saklanır. Yer imleri ve geçmiş, parola kasasından ayrı ve şifresiz saklanır. Parola kasası bağımsız bir güvenlik denetiminden geçmedi; unutulan ana parola kurtarılamaz.
-- Hata bildirirken [Issues](https://github.com/AlperenKALAYCI/TuranBrowser/issues) bölümüne sürüm numarasını, Windows sürümünü ve hatanın nasıl oluştuğunu yazın. Profil dosyası, tarama geçmişi, şifre veya özel anahtar paylaşmayın.
-- Kurulum için **Assets** bölümündeki EXE veya ZIP’i kullanın. GitHub’ın otomatik **Source code** arşivleri v2.2.1 kurulum paketinin derleme kaynakları değildir. Üçüncü taraf bileşenleri için [bildirim dosyasına](./THIRD-PARTY-NOTICES.txt) bakın.
+- Kararlı 2.4.2’de tarama geçmişi ve yer imleri parola kasasından ayrı tutulur; şifreli gezinme verileri farklı bir önizleme sürümüne aittir.
+- Sorun bildirirken sürüm, Windows sürümü ve tekrarlama adımlarını paylaşın. Parola, API anahtarı, özel anahtar, gezinme geçmişi veya profil yedeği eklemeyin.
+- [Üçüncü taraf bildirimleri](THIRD-PARTY-NOTICES.txt).
 
 ## English quick start
 
-TuranBrowser is a WebView2-based browser for Windows 10 and 11 x64. The [latest stable release](https://github.com/AlperenKALAYCI/TuranBrowser/releases/latest) includes vertical tabs, tab groups, workspaces, split view, reading mode and per-tab memory controls. English UI translation is not complete yet.
-
-Download the Windows installer or extract the entire portable ZIP and run `Turan.exe`. Both packages require .NET Framework 4.8 and the WebView2 Evergreen Runtime. In an installed copy, use **three-dot menu → Check for updates**. Portable builds must be refreshed manually. The packages are unsigned; SHA-256 files are available under **Assets**.
+Turan Browser is a WebView2-based browser for Windows 10/11 x64. The [current stable release, v2.4.2](https://github.com/AlperenKALAYCI/TuranBrowser/releases/tag/v2.4.2), includes workspaces, split view, per-tab memory tools, built-in filtering and uBlock Origin Lite as an optional extension. English UI translation is not complete. Install from the EXE, or extract the entire ZIP and run `Turan.exe`. Both require .NET Framework 4.8 and WebView2 Evergreen Runtime. Use **three-dot menu → Check for updates** for installed stable builds; update portable builds manually. Packages are unsigned; SHA-256 files check integrity, not publisher identity. Preview builds are not distributed through the stable update channel. Versions 3.0.0 and 3.0.1 are not yet publicly available.
